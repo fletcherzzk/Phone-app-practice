@@ -527,6 +527,31 @@ For your own app, the same mechanism can power a task list, a selected tab, text
 
 
 
+## Step4 build command:
+Read SPEC.md in this project. Implement the full mobile app exactly as specified.\
+This is an Expo project using Expo Router, so screens belong in src/app/.\
+Check package.json for the exact Expo SDK version and write code for that version.\
+Create all necessary files, components, and navigation. Make sure that appropriate data is persistent.\
+Avoid security risks for sensitive data.  Include proper error handling.\
+Make sure the app starts without errors and displays the home screen correctly.
+The skills for expo has been installed, use the skills if necessary.
+Create a structure.md outside the project folder, include the structure of the code in the file.
+
+
+
+## Step 5 prompt:
+Review the React Native/Expo code in this project against the spec in SPEC.md.\
+For each acceptance criterion in the spec, verify whether the code actually implements it correctly.\
+Also check for:\
+\- Bugs or logic errors\
+\- Missing error handling\
+\- Code quality issues (unclear naming, repeated code, etc.)\
+\- Best practices for React Native or other technologies\
+\
+Format your review as a numbered list of findings, each marked as [PASS], [FAIL], or [WARN].\
+Be specific. Reference file names and line numbers.\
+Do not fix anything in this session. Report only.\
+Export the review as REVIEW\.md outside the project folder.
 
 
 
