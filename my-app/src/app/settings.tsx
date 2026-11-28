@@ -10,7 +10,7 @@ export default function SettingsScreen() {
   if (clock.game.status !== 'ready') return <View style={styles.locked}>
     <Text style={styles.title}>A game is in progress</Text>
     <Text style={styles.description}>Return to the clock and reset the game before changing its time control.</Text>
-    <ClockButton label="Return to clock" onPress={() => router.replace('/')} />
+    <ClockButton label="Return to clock" onPress={() => router.dismissTo('/')} />
   </View>;
   return <TimeControlForm />;
 }
@@ -27,7 +27,7 @@ function TimeControlForm() {
       return;
     }
     setError(null);
-    try { await clock.saveControl(next); router.replace('/'); }
+    try { await clock.saveControl(next); router.dismissTo('/'); }
     catch (cause) { setError(cause instanceof Error ? cause.message : 'Could not save settings. Please try again.'); }
   }
   return <KeyboardAvoidingView style={styles.page} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
@@ -49,7 +49,7 @@ function TimeControlForm() {
       {error && <Text selectable accessibilityRole="alert" style={styles.error}>{error}</Text>}
       <View style={styles.actions}>
         <ClockButton label={clock.saving ? 'Saving…' : 'Save & return to clock'} primary disabled={clock.saving} onPress={() => { void save(); }} />
-        <ClockButton label="Cancel" disabled={clock.saving} onPress={() => router.replace('/')} />
+        <ClockButton label="Cancel" disabled={clock.saving} onPress={() => router.dismissTo('/')} />
       </View>
       <Text style={styles.note}>Saved on this device. Always available offline.</Text>
     </ScrollView>
